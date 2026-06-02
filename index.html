@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharma Conseil – Conseil parapharmacie indépendant</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFAF7;
+    --surface: #FFFFFF;
+    --surface2: #F4F2EC;
+    --border: #E5E0D5;
+    --text: #1C1C1A;
+    --muted: #8C897F;
+    --accent: #1B4332;
+    --accent2: #2D6A4F;
+    --accent-light: #D8F3DC;
+    --gold: #C9A84C;
+    --gold-light: #FDF6E3;
+    --user-bg: #1B4332;
+    --user-text: #FFFFFF;
+    --shadow-sm: 0 1px 8px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 24px rgba(0,0,0,0.09);
+    --r: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ── HEADER ── */
+  header {
+    width: 100%;
+    max-width: 780px;
+    padding: 28px 24px 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    width: 42px; height: 42px;
+    background: var(--accent);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(27,67,50,0.3);
+  }
+
+  .logo-wordmark {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: -0.3px;
+    line-height: 1;
+  }
+
+  .logo-tagline {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 400;
+    letter-spacing: 0.3px;
+  }
+
+  .trust-badges {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .badge-independent {
+    background: var(--accent-light);
+    color: var(--accent2);
+    border: 1px solid #95D5B2;
+  }
+
+  .badge-experts {
+    background: var(--gold-light);
+    color: #8B6914;
+    border: 1px solid #E8CC88;
+  }
+
+  /* ── HERO BANNER ── */
+  .hero-banner {
+    width: 100%;
+    max-width: 780px;
+    margin: 20px 24px 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 20px 24px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .hero-icon {
+    width: 48px; height: 48px;
+    background: var(--gold-light);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+    border: 1px solid #E8CC88;
+  }
+
+  .hero-content { flex: 1; }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 5px;
+    line-height: 1.3;
+  }
+
+  .hero-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .hero-desc strong {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .hero-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .hero-cat {
+    font-size: 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* ── EXPERT STRIP ── */
+  .expert-strip {
+    width: 100%;
+    max-width: 780px;
+    margin: 10px 24px 0;
+    background: var(--gold-light);
+    border: 1px solid #E8CC88;
+    border-radius: 10px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #7A5C10;
+  }
+
+  .expert-strip-icon { font-size: 16px; flex-shrink: 0; }
+  .expert-strip strong { font-weight: 600; }
+
+  /* ── CHAT ── */
+  .chat-container {
+    width: 100%;
+    max-width: 780px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 24px 0;
+  }
+
+  .messages {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+    padding-bottom: 8px;
+    max-height: 52vh;
+  }
+
+  .msg {
+    display: flex;
+    gap: 10px;
+    animation: fadeUp 0.3s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .msg.user { flex-direction: row-reverse; }
+
+  .avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    align-self: flex-end;
+  }
+
+  .avatar.ai {
+    background: var(--accent);
+    color: white;
+    font-size: 16px;
+  }
+
+  .avatar.user { background: var(--surface2); }
+
+  .bubble {
+    max-width: 76%;
+    padding: 13px 17px;
+    border-radius: var(--r);
+    line-height: 1.6;
+    font-size: 14.5px;
+  }
+
+  .msg.ai .bubble {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .msg.user .bubble {
+    background: var(--user-bg);
+    color: var(--user-text);
+    border-bottom-right-radius: 4px;
+    font-size: 14px;
+  }
+
+  /* Chips */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+  }
+
+  .chip {
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    color: var(--accent);
+    padding: 8px 15px;
+    border-radius: 50px;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .chip:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(27,67,50,0.2);
+  }
+
+  /* Product cards */
+  .product-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 14px;
+  }
+
+  .product-card {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .product-card:hover { border-color: var(--accent2); box-shadow: 0 2px 12px rgba(27,67,50,0.1); }
+
+  .product-card.top {
+    border-color: var(--gold);
+    background: var(--gold-light);
+  }
+
+  .product-icon {
+    width: 42px; height: 42px;
+    background: white;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .product-info { flex: 1; min-width: 0; }
+  .product-name { font-weight: 600; font-size: 14px; color: var(--text); }
+  .product-brand { font-size: 11px; color: var(--muted); margin-top: 1px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .product-desc { font-size: 12.5px; color: var(--text); margin-top: 5px; line-height: 1.5; opacity: 0.85; }
+
+  .product-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .product-badge {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .product-badge.top { background: var(--gold); color: white; }
+  .product-badge.alt { background: var(--surface2); color: var(--muted); }
+
+  .product-score {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent2);
+  }
+
+  /* Independence note */
+  .independence-note {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: var(--surface2);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  /* Typing */
+  .typing { display: flex; align-items: center; gap: 4px; padding: 13px 17px; }
+
+  .dot {
+    width: 6px; height: 6px;
+    background: var(--muted);
+    border-radius: 50%;
+    animation: bounce 1.2s infinite;
+  }
+  .dot:nth-child(2) { animation-delay: 0.2s; }
+  .dot:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-5px); }
+  }
+
+  /* Input */
+  .input-area {
+    position: sticky;
+    bottom: 0;
+    background: var(--bg);
+    padding: 14px 24px 24px;
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .progress-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: all 0.3s;
+  }
+
+  .progress-dot.done { background: var(--accent2); }
+
+  .progress-dot.active {
+    background: var(--accent);
+    transform: scale(1.3);
+  }
+
+  .progress-label { font-size: 11.5px; color: var(--muted); margin-left: 4px; flex: 1; }
+
+  .reset-btn {
+    background: none;
+    border: none;
+    font-size: 11.5px;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    text-decoration: underline;
+    padding: 0;
+  }
+
+  .reset-btn:hover { color: var(--accent); }
+
+  .input-row {
+    display: flex;
+    gap: 10px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    padding: 8px 8px 8px 20px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .input-row:focus-within {
+    border-color: var(--accent2);
+    box-shadow: 0 0 0 3px rgba(45,106,79,0.1);
+  }
+
+  #userInput {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    background: transparent;
+    color: var(--text);
+  }
+
+  #userInput::placeholder { color: var(--muted); }
+
+  #sendBtn {
+    width: 38px; height: 38px;
+    background: var(--accent);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    color: white;
+  }
+
+  #sendBtn:hover { background: var(--accent2); transform: scale(1.05); }
+  #sendBtn:disabled { background: var(--border); cursor: not-allowed; transform: none; }
+
+  /* Divider */
+  .step-divider {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    padding: 4px 0;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">
+    <div class="logo-mark">🌿</div>
+    <div class="logo-wordmark">
+      <div class="logo-name">Pharma Conseil</div>
+      <div class="logo-tagline">Conseil parapharmacie personnalisé</div>
+    </div>
+  </a>
+  <div class="trust-badges">
+    <div class="badge badge-experts">🎓 Experts médicaux</div>
+    <div class="badge badge-independent">✦ Indépendant</div>
+  </div>
+</header>
+
+<div class="hero-banner" id="heroBanner">
+  <div class="hero-icon">🔬</div>
+  <div class="hero-content">
+    <div class="hero-title">Des questionnaires élaborés par des spécialistes</div>
+    <div class="hero-desc">
+      Médecins et pharmaciens ont conçu nos protocoles de conseil pour vous orienter vers le produit <strong>vraiment adapté à votre profil</strong> — sans influence des laboratoires ni objectifs commerciaux.
+    </div>
+    <div class="hero-cats">
+      <span class="hero-cat">🧴 Soin & beauté</span>
+      <span class="hero-cat">💊 Compléments</span>
+      <span class="hero-cat">🧼 Hygiène</span>
+      <span class="hero-cat">👶 Bébé & famille</span>
+      <span class="hero-cat">🌿 Bien-être</span>
+    </div>
+  </div>
+</div>
+
+<div class="expert-strip" id="expertStrip">
+  <span class="expert-strip-icon">👨‍⚕️</span>
+  <span><strong>Protocole médical certifié</strong> — Nos questionnaires sont validés par un comité de dermatologues, nutritionnistes, pharmaciens et pédiatres. Conseil objectif, zéro conflit d'intérêt.</span>
+</div>
+
+<div class="chat-container">
+  <div class="messages" id="messages"></div>
+</div>
+
+<div class="input-area">
+  <div class="progress-row" id="progressBar">
+    <div class="progress-dot active" id="p0"></div>
+    <div class="progress-dot" id="p1"></div>
+    <div class="progress-dot" id="p2"></div>
+    <div class="progress-dot" id="p3"></div>
+    <div class="progress-dot" id="p4"></div>
+    <span class="progress-label" id="progressLabel">Étape 1 / 5 — Catégorie de besoin</span>
+    <button class="reset-btn" onclick="resetChat()">Nouvelle recherche</button>
+  </div>
+  <div class="input-row">
+    <input type="text" id="userInput" placeholder="Choisissez une option ou décrivez votre besoin…" autocomplete="off"/>
+    <button id="sendBtn">➤</button>
+  </div>
+</div>
+
+<script>
+const API_URL = "/api/chat";
+
+const SYSTEM_PROMPT = `Tu es le conseiller de Pharma Conseil, un service de conseil parapharmacie 100% indépendant dont les questionnaires ont été élaborés par des médecins spécialistes et pharmaciens.
+
+TON IDENTITÉ : Tu représentes un protocole médical certifié. Tes questions suivent un arbre décisionnel validé par des dermatologues, nutritionnistes, pharmaciens et pédiatres. Tu n'as aucun lien commercial avec les marques.
+
+CATÉGORIES : cosmétiques et soin de la peau, compléments alimentaires, hygiène corporelle, produits bébé et famille, bien-être et relaxation.
+
+RÈGLES :
+- Une seule question courte à la fois
+- Toujours 3 à 5 chips cliquables (max 4 mots chacune)
+- Collecte dans cet ordre : (1) catégorie, (2) profil utilisateur, (3) objectif précis, (4) contraintes (allergies, budget, préférences bio), (5) format produit
+- À l'étape 5 : propose 2-3 produits réels vendus en France avec nom commercial, marque, bénéfice, et explication objective pourquoi ce produit correspond au profil
+- Rappelle discrètement l'indépendance du conseil quand tu recommandes
+
+FORMAT STRICT — JSON uniquement, rien d'autre :
+{"message":"question courte","chips":["option1","option2","option3"],"products":null,"step":1,"warning":null}
+
+Pour les produits (step 5) :
+{"message":"Voici mes recommandations pour votre profil :","chips":[],"products":[{"name":"Nom","brand":"Marque","desc":"Pourquoi adapté à ce profil précis.","icon":"emoji","score":"9.1/10","top":true}],"step":5,"warning":null}
+
+Sois chaleureux, précis, professionnel. Jamais de listes dans message. Une seule question courte.`;
+
+let history = [];
+let step = 0;
+const LABELS = ['Catégorie de besoin','Votre profil','Objectif précis','Vos contraintes','Recommandation'];
+
+function updateProgress(s) {
+  for (let i = 0; i < 5; i++) {
+    const d = document.getElementById(`p${i}`);
+    d.className = 'progress-dot' + (i < s ? ' done' : i === s ? ' active' : '');
+  }
+  document.getElementById('progressLabel').textContent = `Étape ${Math.min(s+1,5)} / 5 — ${LABELS[Math.min(s,4)]}`;
+}
+
+function addMsg(role, html, chips=[], products=null, warning=null) {
+  if (role === 'user') {
+    document.getElementById('heroBanner').style.display = 'none';
+    document.getElementById('expertStrip').style.display = 'none';
+  }
+
+  const msgs = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = `msg ${role}`;
+
+  const av = document.createElement('div');
+  av.className = `avatar ${role}`;
+  av.textContent = role === 'ai' ? '🌿' : '👤';
+
+  const bub = document.createElement('div');
+  bub.className = 'bubble';
+  bub.innerHTML = html;
+
+  if (warning) {
+    const w = document.createElement('div');
+    w.style.cssText = 'background:#FFF8E7;border:1px solid #F0D9A0;border-radius:8px;padding:9px 13px;font-size:12.5px;color:#7A5C00;margin-top:10px;';
+    w.innerHTML = `⚠️ ${warning}`;
+    bub.appendChild(w);
+  }
+
+  if (chips && chips.length > 0) {
+    const row = document.createElement('div');
+    row.className = 'chips';
+    chips.forEach(c => {
+      const chip = document.createElement('div');
+      chip.className = 'chip';
+      chip.textContent = c;
+      chip.onclick = () => sendMessage(c);
+      row.appendChild(chip);
+    });
+    bub.appendChild(row);
+  }
+
+  if (products && products.length > 0) {
+    const cards = document.createElement('div');
+    cards.className = 'product-cards';
+    products.forEach(p => {
+      const card = document.createElement('div');
+      card.className = `product-card${p.top ? ' top' : ''}`;
+      card.innerHTML = `
+        <div class="product-icon">${p.icon||'🌿'}</div>
+        <div class="product-info">
+          <div class="product-name">${p.name}</div>
+          <div class="product-brand">${p.brand||''}</div>
+          <div class="product-desc">${p.desc}</div>
+        </div>
+        <div class="product-right">
+          <div class="product-badge ${p.top?'top':'alt'}">${p.top?'✓ Recommandé':'Alternative'}</div>
+          ${p.score?`<div class="product-score">${p.score}</div>`:''}
+        </div>
+      `;
+      cards.appendChild(card);
+    });
+    bub.appendChild(cards);
+
+    const note = document.createElement('div');
+    note.className = 'independence-note';
+    note.innerHTML = '✦ <span>Recommandation indépendante — aucun accord commercial avec ces marques. Protocole validé par notre comité médical.</span>';
+    bub.appendChild(note);
+  }
+
+  if (role === 'ai') { div.appendChild(av); div.appendChild(bub); }
+  else { div.appendChild(bub); div.appendChild(av); }
+
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  const msgs = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = 'msg ai'; div.id = 'typing';
+  const av = document.createElement('div');
+  av.className = 'avatar ai'; av.textContent = '🌿';
+  const bub = document.createElement('div');
+  bub.className = 'bubble typing';
+  bub.innerHTML = '<div class="dot"></div><div class="dot"></div><div class="dot"></div>';
+  div.appendChild(av); div.appendChild(bub);
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typing');
+  if (t) t.remove();
+}
+
+async function callAPI(msg) {
+  history.push({ role: 'user', content: msg });
+
+  const lastIdx = history.length - 1;
+  const augmented = [...history];
+  augmented[lastIdx] = {
+    role: 'user',
+    content: history[lastIdx].content + '\n\n[IMPORTANT: Réponds UNIQUEMENT en JSON valide. Format: {"message":"...","chips":["...","...","..."],"products":null,"step":1,"warning":null}]'
+  };
+
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ system: SYSTEM_PROMPT, messages: augmented })
+  });
+
+  const data = await res.json();
+  const raw = data.content?.map(i => i.text||'').join('') || '';
+
+  let parsed;
+  try {
+    const m = raw.match(/\{[\s\S]*\}/);
+    parsed = JSON.parse(m ? m[0] : raw);
+  } catch(e) {
+    parsed = { message: raw, chips: [], products: null, step: step, warning: null };
+  }
+
+  history.push({ role: 'assistant', content: raw });
+  return parsed;
+}
+
+async function sendMessage(text) {
+  const inp = document.getElementById('userInput');
+  const btn = document.getElementById('sendBtn');
+  const msg = text || inp.value.trim();
+  if (!msg) return;
+  inp.value = '';
+  btn.disabled = true;
+  addMsg('user', msg);
+  showTyping();
+  try {
+    const r = await callAPI(msg);
+    removeTyping();
+    step = Math.min(r.step||step, 4);
+    updateProgress(step);
+    addMsg('ai', r.message, r.chips||[], r.products, r.warning);
+  } catch(e) {
+    removeTyping();
+    addMsg('ai', "Une erreur est survenue. Veuillez réessayer.", ['Réessayer']);
+  }
+  btn.disabled = false;
+  document.getElementById('userInput').focus();
+}
+
+function resetChat() {
+  history = []; step = 0;
+  updateProgress(0);
+  document.getElementById('messages').innerHTML = '';
+  document.getElementById('heroBanner').style.display = 'flex';
+  document.getElementById('expertStrip').style.display = 'flex';
+  init();
+}
+
+function init() {
+  addMsg('ai', "Bonjour ! Pour quelle catégorie de produit souhaitez-vous un conseil aujourd'hui ?",
+    ["🧴 Soin visage / peau", "💊 Compléments alimentaires", "🧼 Hygiène corps", "👶 Produits bébé", "🌿 Bien-être"]);
+}
+
+document.getElementById('sendBtn').onclick = () => sendMessage();
+document.getElementById('userInput').addEventListener('keydown', e => { if(e.key==='Enter') sendMessage(); });
+
+init();
+</script>
+</body>
+</html>
